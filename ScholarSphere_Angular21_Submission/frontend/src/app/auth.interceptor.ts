@@ -1,0 +1,1 @@
+import {HttpInterceptorFn} from '@angular/common/http';export const authInterceptor:HttpInterceptorFn=(req,next)=>next(req.clone({withCredentials:true,...(localStorage.getItem('ss_token')?{setHeaders:{Authorization:`Bearer ${localStorage.getItem('ss_token')}`}}:{})}));
